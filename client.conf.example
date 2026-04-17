@@ -1,0 +1,3 @@
+# /etc/syntun/client.conf
+SERVER_IP=193.124.92.249
+PORT=7777

@@ -1,0 +1,17 @@
+[Unit]
+Description=SYN Tunnel VPN Server on port %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# %i = port, bind IP определяется автоматически или задаётся в environment file
+EnvironmentFile=-/etc/syntun/server.conf
+ExecStartPre=/usr/sbin/iptables -I OUTPUT 1 -p tcp --tcp-flags RST RST --sport %i -j DROP
+ExecStart=/usr/local/bin/syntunserver ${BIND_IP} %i
+ExecStopPost=/usr/sbin/iptables -D OUTPUT -p tcp --tcp-flags RST RST --sport %i -j DROP
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
